@@ -1,117 +1,145 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<title>Ekin 💖</title>
+<!DOCTYPE html >
+<html lang= "tr" >
+<başlık>
+<meta charset= "UTF-8" >
+<meta name= "viewport" content= "width=device-width, initial-scale=1.0" >
+<meta name= "author" content= "woxicdev" >
+<title> Ekin 💖 </title>
+<link href= "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel= "stylesheet" >
 <style>
-    body {
-        margin: 0;
-        height: 100vh;
-        background: pink;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        font-family: Arial, sans-serif;
+    vücut {
+        0 ;
+        yükseklik: 100 vh ;
+        arka plan: doğrusal-eğim ( 135 derece , #ff9a9e 0 % , #fecfef 100 % );
+        ekran: esnek ;
+        İçeriği ortala ;
+        Öğeleri ortala ;
+        taşma: gizli ;
+        'Bataklık Kumu' , sans-serif ;
     }
 
-    .box {
-        text-align: center;
-        z-index: 10;
+    .konteyner {
+        metin hizala: ortala ;
+        z-indeksi: 10 ;
+        arka plan: rgba ( 255 , 255 , 255 , 0.8 );
+        dolgu: 50 piksel ;
+        border-radius: 30 px ;
+        kutu-gölgesi: 0 15 px 35 px rgba ( 0 , 0 , 0 , 0.1 );
+        arka plan filtresi: bulanıklık ( 10 px );
+        maksimum genişlik: % 80 ;
     }
 
     h1 {
-        color: #b30059;
-        margin-bottom: 30px;
+        renk: #d81b60 ;
+        'Dans Eden Yazı' , el yazısı;
+        yazı tipi boyutu: 3,5 rem ;
+        30 piksel ;
     }
 
-    button {
-        padding: 12px 25px;
-        font-size: 20px;
-        margin: 10px;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-        transition: transform 0.2s;
+    .düğmeler {
+        ekran: esnek ;
+        İçeriği ortala ;
+        Öğeleri ortala ;
+        boşluk: 20 piksel ;
     }
 
-    #yes {
-        background: #4CAF50;
-        color: white;
-        transform: scale(1);
+    düğme {
+        dolgu: 15 px 40 px ;
+        yazı tipi boyutu: 22 piksel ;
+        yazı tipi kalınlığı: kalın ;
+        kenarlık: yok ;
+        border-radius: 50 px ;
+        imleç: işaretçi ;
+        geçiş: tüm 0,3 s kübik-bezier ( 0,175 , 0,885 , 0,32 , 1,275 );
     }
 
-    #no {
-        background: #f44336;
-        color: white;
-        transform: scale(1);
+    #Evet {
+        arka plan: #ff4081 ;
+        renk: beyaz ;
     }
 
-    .heart {
-        position: absolute;
-        color: red;
-        animation: float 5s linear infinite;
-        pointer-events: none;
+    #HAYIR {
+        arka plan: #607d8b ;
+        renk: beyaz ;
     }
 
-    @keyframes float {
-        0% { transform: translateY(100vh); opacity: 1; }
-        100% { transform: translateY(-10vh); opacity: 0; }
+    .kalp {
+        konum: mutlak ;
+        alt: -100 piksel ;
+        animasyon: doğrusal olarak ileri uçma ;
+        işaretçi olayları: yok ;
+    }
+
+    @keyframes fly {
+        0% { transform: translateY ( 0 ) rotate ( 0 deg ); opacity: 1 ; }
+        100% { transform: translateY ( -110 vh ) rotate ( 360 deg ); opacity: 0 ; }
+    }
+
+    .başarı-metni {
+        animasyon: popIn 0.8 s cubic-bezier ( 0.175 , 0.885 , 0.32 , 1.275 );
+    }
+
+    @keyframes popIn {
+        0% { transform: scale ( 0 ); }
+        100% { transform: scale ( 1 ); }
     }
 </style>
 </head>
 <body>
 
-<div class="box">
-    <h1>💖 Ekin beni affeder misinn? 💖</h1>
-    <button id="yes">Evet</button>
-    <button id="no">Hayır</button>
+<div class= "container" id= "mainBox" >
+    <h1> Ekin, beni affeder misin? 💖 </h1>
+    <div class= "buttons" >
+        <button id= "yes" > Evet </button>
+        <button id= "no" > Hayır </button>
+    </div>
 </div>
 
 <script>
-    const yesBtn = document.getElementById("yes");
-    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById ( "yes" ) ;
+    const noBtn = document.getElementById ( "no" ) ;
+    const mainBox = document.getElementById ( " mainBox" );
 
-    let yesScale = 1;
-    let noScale = 1;
+    Evet ölçeğini 1 olarak belirleyelim ;
+    noScale = 1 olsun ;
 
-    noBtn.onclick = () => {
-        noScale -= 0.15;
-        yesScale += 0.15;
-
-        if (noScale < 0.3) noScale = 0.3;
-
-        noBtn.style.transform = `scale(${noScale})`;
-        yesBtn.style.transform = `scale(${yesScale})`;
+    noBtn . onclick = () => {
+        noScale -= 0.15 ;
+        evetÖlçek += 0,4 ;
+       
+        eğer ( noScale < 0.2 ) {
+            noBtn.style.display = " none " ;​​
+        } başka {
+            noBtn.style.transform = ` scale ( $ { noScale } ) ` ;
+        }
+        yesBtn.style.transform = ` scale ( $ { yesScale } ) ` ;
     };
 
-    yesBtn.onclick = () => {
-        document.body.innerHTML = `
-            <h1 style="
-                color:#b30059;
-                font-size:32px;
-                text-align:center;
-                padding:20px;
-            ">
-            💖 Teşekkür ederiimmm 💖<br><br>
-            2. Senemizde gün almaya devam edebilirizzz 💕
-            </h1>
-        `;
+    yesBtn.onclick = ( ) = > {
+        mainBox.innerHTML = `​​
+            <div class="success-text">
+                <h1 style="font-size: 3.5rem;">💖 Teşekkür ederim! 💖</h1>
+                <p style="font-size: 1.5rem; color: #d81b60; font-weight: bold;">
+                    2. senemizde gün almaya devam edebilirizzz 💕
+                </p>
+            </div>
+        ` ;
+        setInterval ( createHeart , 100 );
     };
 
-    // Kalp animasyonu
-    setInterval(() => {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.innerHTML = "❤️";
-        heart.style.left = Math.random() * window.innerWidth + "px";
-        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
-        document.body.appendChild(heart);
+    fonksiyon createHeart () {
+        const heart = document.createElement ( "div" ) ;
+        kalp.sınıf adı = "kalp " ;
+        const emojis = [ "❤️" , "💖" , "💕" , "✨" ];
+        kalp.innerHTML = emojiler [ Math.floor ( Math.random ( ) * emojiler.length ) ] ;​​​
+        kalp . stil . sol = Math. rastgele () * 100 + "vw" ;
+        kalp . stil . yazı tipi boyutu = ( Math. random () * 20 + 20 ) + "px" ;
+        kalp . stil . animasyonSüresi = ( Math. random () * 2 + 3 ) + "s" ;
+        belge.gövde.appendChild ( kalp ) ;
+        setTimeout (() = > heart.remove (), 5000 );
+    }
 
-        setTimeout(() => {
-            heart.remove();
-        }, 5000);
-    }, 300);
+    setInterval ( createHeart , 500 );
 </script>
 
 </body>
