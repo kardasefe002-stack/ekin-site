@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ekin 💖</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: pink;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    .box {
+        text-align: center;
+        z-index: 10;
+    }
+
+    h1 {
+        color: #b30059;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    #yes {
+        background: #4CAF50;
+        color: white;
+        transform: scale(1);
+    }
+
+    #no {
+        background: #f44336;
+        color: white;
+        transform: scale(1);
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: float 5s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>💖 Ekin beni affeder misinn? 💖</h1>
+    <button id="yes">Evet</button>
+    <button id="no">Hayır</button>
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    let yesScale = 1;
+    let noScale = 1;
+
+    noBtn.onclick = () => {
+        noScale -= 0.15;
+        yesScale += 0.15;
+
+        if (noScale < 0.3) noScale = 0.3;
+
+        noBtn.style.transform = `scale(${noScale})`;
+        yesBtn.style.transform = `scale(${yesScale})`;
+    };
+
+    yesBtn.onclick = () => {
+        document.body.innerHTML = `
+            <h1 style="
+                color:#b30059;
+                font-size:32px;
+                text-align:center;
+                padding:20px;
+            ">
+            💖 Teşekkür ederiimmm 💖<br><br>
+            2. Senemizde gün almaya devam edebilirizzz 💕
+            </h1>
+        `;
+    };
+
+    // Kalp animasyonu
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+</script>
+
+</body>
+</html>
